@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HeroArt from "../components/HeroArt.astro";
 import FounderCard from "../components/FounderCard.astro";
 import { site } from "../data/site";
 
@@ -21,18 +20,33 @@ const news = (await getCollection("news", ({ data }) => !data.draft))
         <p>{site.description}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/programmes">See our programmes</a>
-          <a class="btn btn-secondary" href="/get-involved">Get involved</a>
+          <a class="btn btn-secondary" href="/get-involved#invest">Invest / Partner with us</a>
         </div>
       </div>
-      <HeroArt />
+      <img
+        class="hero-logo"
+        src="/logo.png"
+        alt="MOYABA Nkrumah Neighborhood Stewardship Hub logo"
+        width="720"
+        height="718"
+      />
+    </div>
+  </section>
+
+  <section class="section quote-band">
+    <div class="wrap quote-card">
+      <blockquote>
+        <p>“{site.quote}”</p>
+      </blockquote>
+      <footer>{site.founder.name}, {site.founder.role}</footer>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Ecosystem of Transformation</h2>
-        <p class="lede">Three pillars guide the neighbourhood work: digital infrastructure, field-first learning, and green livelihoods.</p>
+        <h2>Five sectors, one living ecosystem</h2>
+        <p class="lede">Education, hospitality, agriculture, energy, and an integrated stewardship model.</p>
       </div>
       <div class="grid-3">
         {programmes.map((programme) => (
@@ -79,11 +93,11 @@ const news = (await getCollection("news", ({ data }) => !data.draft))
   <section class="section band">
     <div class="wrap">
       <div class="section-head">
-        <h2>Walk with the neighbourhood</h2>
-        <p>Volunteer, partner, or support the work. You can also reach founder {site.founder.name} from the Contact page.</p>
+        <h2>Invest / Partner with us</h2>
+        <p>Talk with founder {site.founder.name} about investing or partnering. No figures or returns are published here.</p>
       </div>
       <div class="button-row">
-        <a class="btn btn-primary" href="/get-involved">Get involved</a>
+        <a class="btn btn-primary" href="/get-involved#invest">Invest / Partner with us</a>
         <a class="btn btn-secondary" href="/contact">Contact</a>
       </div>
     </div>

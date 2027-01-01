@@ -29,8 +29,9 @@ const ogImage = new URL("/og-image.png", Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#1b4332" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0f3d73" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.fullName} />
     <meta property="og:title" content={pageTitle} />

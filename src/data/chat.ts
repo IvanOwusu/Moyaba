@@ -2,7 +2,7 @@ export const chatGreeting =
   "Akwaaba! I am your MOYABA digital agent. How can I assist you with sustainable farming, tech insights, or vocational training today?";
 
 export const chatFallback =
-  "I can help with MOYABA's programmes, news, volunteering, and how to get in touch. Try asking about gardens, climate, training, AI, or contact. You can also use the Contact page.";
+  "I can help with MOYABA's programmes, news, volunteering, investing or partnering, and how to get in touch. Try asking about education, agriculture, energy, or contact. You can also use the Contact page.";
 
 export const chatRules: { keywords: string[]; reply: string }[] = [
   {
@@ -10,34 +10,49 @@ export const chatRules: { keywords: string[]; reply: string }[] = [
     reply: chatGreeting,
   },
   {
-    keywords: ["garden", "farm", "food", "agri", "crop", "backyard"],
+    keywords: ["garden", "farm", "food", "agri", "crop", "backyard", "agriculture", "organic"],
     reply:
-      "MOYABA transforms backyard gardens into micro-climate laboratories, fostering community resilience and food security. See Programmes for Green-Economy Livelihoods, or ask about training.",
+      "Agriculture at MOYABA is about premium organic produce and sustainable supply chains. Backyard gardens become micro-climate laboratories for community resilience and food security. Open the Agriculture programme for more.",
   },
   {
     keywords: ["climate", "micro-climate", "temperature", "environment"],
     reply:
-      "Our work treats neighbourhood gardens as micro-climate laboratories. Open News for updates on tech, agri, and climate, or visit Programmes to see how the three pillars fit together.",
+      "Our work treats neighbourhood gardens as micro-climate laboratories. Open News for updates on tech, agri, and climate, or visit Programmes to see the five sectors.",
   },
   {
-    keywords: ["ai", "digital", "tech", "algorithm", "cloud", "data"],
+    keywords: ["ai", "digital", "tech", "algorithm", "cloud", "data", "education", "edtech", "train", "learn", "vocational", "mixed-reality", "mixed reality", "skill"],
     reply:
-      "The AI Anticipation & Digital Infrastructure pillar empowers neighborhoods with adaptive algorithms. Our end-to-end cloud infrastructure integrates immersive training with daily operations and predictive analytics.",
+      "Education covers scalable EdTech and a future-ready workforce. It includes AI Anticipation & Digital Infrastructure and Field-First Mixed-Reality Learning. Open the Education programme for the full copy.",
   },
   {
-    keywords: ["train", "learn", "vocational", "mixed-reality", "mixed reality", "education", "skill"],
+    keywords: ["hospitality", "tourism", "eco-tourism", "ecotourism"],
     reply:
-      "Field-First Mixed-Reality Learning bridges the gap between classroom and soil. We accelerate vocational mastery through immersive, real-world tasks and AI-assisted education.",
+      "Hospitality at the hub is about eco-tourism revenue and authentic experiences. Open the Hospitality programme for more.",
+  },
+  {
+    keywords: ["energy", "solar", "mini-grid", "minigrid", "electric"],
+    reply:
+      "Energy covers scalable solar mini-grids and electrification impact. Open the Energy programme for more.",
+  },
+  {
+    keywords: ["esg", "integrated", "stewardship"],
+    reply:
+      "The Integrated programme is about holistic ESG impact and a replicable stewardship model. The hub treats education, food, tourism, and energy as one living ecosystem.",
   },
   {
     keywords: ["livelihood", "job", "work", "disabled", "vulnerable", "green economy", "inclusion"],
     reply:
-      "Green-Economy Livelihoods demystifies green technology to transform agriculture into dignified engines of livelihood and economic empowerment for all, including the vulnerable and disabled.",
+      "Green-economy livelihoods run across Agriculture and Energy: dignified work and economic empowerment for all, including the vulnerable and disabled.",
   },
   {
-    keywords: ["volunteer", "partner", "donate", "join", "involved", "help"],
+    keywords: ["invest", "investment", "partner", "partnership"],
     reply:
-      "You can volunteer, partner, or support the work from the Get Involved page. Details there are marked as TODO placeholders until the team publishes confirmed instructions.",
+      "To invest or partner, use the Invest / Partner path on the Get Involved page, or contact founder Patrick Kweku Enyan. The site does not publish figures or returns.",
+  },
+  {
+    keywords: ["volunteer", "donate", "join", "involved", "help"],
+    reply:
+      "You can volunteer, partner, donate, or invest from the Get Involved page. Some process details are still marked TODO until they are confirmed.",
   },
   {
     keywords: ["contact", "whatsapp", "email", "linkedin", "reach", "phone"],
@@ -47,12 +62,12 @@ export const chatRules: { keywords: string[]; reply: string }[] = [
   {
     keywords: ["founder", "patrick", "enyan", "leadership", "kweku"],
     reply:
-      "Patrick Kweku Enyan is the Founder of MOYABA. He has worked in IT Operations with the UN World Food Programme in Ghana. Read more on the About page.",
+      "Patrick Kweku Enyan is the Founder of MOYABA. He has more than 25 years across technology, international development and private-sector work. His principle is that the future of innovation must ultimately be measured by what it enables people to become. Read more on the About page.",
   },
   {
-    keywords: ["about", "mission", "who", "moyaba", "nkrumah", "walk the talk"],
+    keywords: ["about", "mission", "who", "moyaba", "nkrumah", "walk the talk", "quote"],
     reply:
-      "MOYABA Nkrumah Neighborhood Stewardship Hub works under the tagline Walk The Talk. We unite human-machine intelligence with ancestral wisdom. Patrick Kweku Enyan is the Founder. Read more on the About page.",
+      "MOYABA Nkrumah Neighborhood Stewardship Hub works under the tagline Walk The Talk. Founder Patrick Kweku Enyan describes the hub as a living ecosystem. Read more on the About and Home pages.",
   },
   {
     keywords: ["news", "update", "daily"],

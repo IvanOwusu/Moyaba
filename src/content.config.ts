@@ -20,7 +20,7 @@ const programmes = defineCollection({
     title: z.string(),
     summary: z.string(),
     order: z.number(),
-    accent: z.enum(["tech", "learning", "livelihoods"]),
+    accent: z.enum(["education", "hospitality", "agriculture", "energy", "integrated"]),
   }),
 });
 

@@ -9,6 +9,8 @@ export const site = {
   tagline: "Walk The Talk",
   description:
     "In the heart of Africa's green renaissance, MOYABA unites human-machine intelligence with ancestral wisdom. We transform backyard gardens into micro-climate laboratories, fostering community resilience and food security.",
+  quote:
+    "This hub is more than a business—it's a living ecosystem. By investing, you're fueling a model that transforms education, food, tourism, and energy into a sustainable community blueprint.",
   locale: "en_GH",
   locationPlaceholder: "Add neighbourhood, city, and region in Ghana",
   contact,
@@ -34,6 +36,8 @@ export const placeholders = {
     "Describe partnership opportunities for schools, clinics, farms, civic groups, or other organisations. Do not list partners until they are confirmed.",
   donate:
     "Add donation instructions, accepted methods, and what gifts support. Do not publish bank or mobile-money details until they are confirmed.",
+  invest:
+    "Add any confirmed investment process, documents, or eligibility notes. Do not publish figures, returns, or partner names until they are confirmed.",
   newsDate: "Add publication date",
   programmeDetails:
     "Add how this programme runs, who can take part, where sessions happen, and how to join.",

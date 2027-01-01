@@ -28,6 +28,7 @@ The static output is written to `dist/`. `netlify.toml` is ready for a later Net
 | Founder name, teaser, background, photo path | `src/data/founder.json` |
 | Site name, tagline, mission, nav | `src/data/site.ts` |
 | Programme pages | `src/content/programmes/*.md` |
+| Logo files | `public/logo.png`, `public/logo-emblem.png` |
 | News list and posts | `src/content/news/*.md` |
 | Chatbot replies | `src/data/chat.ts` |
 | Public site URL (canonical / Open Graph / sitemap) | `astro.config.mjs` (`site`) |
@@ -42,7 +43,7 @@ The static output is written to `dist/`. `netlify.toml` is ready for a later Net
 
 1. Put the image in `public/` (for example `public/founder.jpg`).
 2. Set `"photo": "/founder.jpg"` in `src/data/founder.json`.
-3. Replace or extend the background notes, and fill the fuller biography TODO on the About page.
+3. Update the bio paragraphs and teaser in the same file if the public biography changes.
 
 Keep public claims limited to verified facts.
 
@@ -57,7 +58,7 @@ Other TODO strings live in `src/data/site.ts` (`placeholders`) and in the markdo
 
 ### Add or edit a programme
 
-Edit a file in `src/content/programmes/`. Keep `title`, `summary`, `order`, and `accent` (`tech`, `learning`, or `livelihoods`).
+Edit a file in `src/content/programmes/`. Keep `title`, `summary`, `order`, and `accent` (`education`, `hospitality`, `agriculture`, `energy`, or `integrated`).
 
 ## Pages
 

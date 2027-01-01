@@ -8,4 +8,9 @@ export default defineConfig({
   output: "static",
   integrations: [sitemap()],
   trailingSlash: "never",
+  redirects: {
+    "/programmes/ai-anticipation": "/programmes/education",
+    "/programmes/mixed-reality-learning": "/programmes/education",
+    "/programmes/green-economy-livelihoods": "/programmes/agriculture",
+  },
 });

@@ -18,13 +18,15 @@ const { variant = "full" } = Astro.props;
         <p>{founder.teaser}</p>
       ) : (
         <>
-          <ul class="founder-background">
-            {founder.background.map((item) => (
-              <li>{item}</li>
+          <blockquote class="founder-quote">
+            <p>“{founder.quote}”</p>
+          </blockquote>
+          <div class="founder-bio">
+            {founder.bio.map((paragraph) => (
+              <p>{paragraph}</p>
             ))}
-          </ul>
+          </div>
           <Placeholder label="Photo">{founder.photoTodo}</Placeholder>
-          <Placeholder label="Biography">{founder.bioTodo}</Placeholder>
         </>
       )
     }
