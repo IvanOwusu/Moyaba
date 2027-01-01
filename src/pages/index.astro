@@ -1,0 +1,105 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FounderCard from "../components/FounderCard.astro";
+import { site } from "../data/site";
+
+const programmes = (await getCollection("programmes")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const news = (await getCollection("news", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+<BaseLayout title={site.fullName} description={site.description} path="/">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">{site.fullName}</p>
+        <h1>{site.tagline}</h1>
+        <p>{site.description}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/programmes">See our programmes</a>
+          <a class="btn btn-secondary" href="/get-involved#invest">Invest / Partner with us</a>
+        </div>
+      </div>
+      <img
+        class="hero-logo"
+        src="/logo.png"
+        alt="MOYABA Nkrumah Neighborhood Stewardship Hub logo"
+        width="720"
+        height="718"
+      />
+    </div>
+  </section>
+
+  <section class="section quote-band">
+    <div class="wrap quote-card">
+      <blockquote>
+        <p>“{site.quote}”</p>
+      </blockquote>
+      <footer>{site.founder.name}, {site.founder.role}</footer>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Five sectors, one living ecosystem</h2>
+        <p class="lede">Education, hospitality, agriculture, energy, and an integrated stewardship model.</p>
+      </div>
+      <div class="grid-3">
+        {programmes.map((programme) => (
+          <article class="card">
+            <div class={`card-accent accent-${programme.data.accent}`}></div>
+            <h3>{programme.data.title}</h3>
+            <p>{programme.data.summary}</p>
+            <a class="card-link" href={`/programmes/${programme.id}`}>Read more</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--paper);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Daily Updates: Tech, Agri & Climate</h2>
+        <p class="lede">Notes on technology, agriculture, and climate.</p>
+      </div>
+      <div class="news-grid">
+        {news.map((item) => (
+          <article class="news-card">
+            <span class="tag">{item.data.tag}</span>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.excerpt}</p>
+            <a href={`/news/${item.id}`}>Read update</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Founder</h2>
+        <p class="lede">A short introduction to the person who started MOYABA.</p>
+      </div>
+      <FounderCard variant="teaser" />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Invest / Partner with us</h2>
+        <p>Talk with founder {site.founder.name} about investing or partnering. No figures or returns are published here.</p>
+      </div>
+      <div class="button-row">
+        <a class="btn btn-primary" href="/get-involved#invest">Invest / Partner with us</a>
+        <a class="btn btn-secondary" href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

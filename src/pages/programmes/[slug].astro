@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const programmes = await getCollection("programmes");
+  return programmes.map((programme) => ({
+    params: { slug: programme.id },
+    props: { programme },
+  }));
+}
+
+const { programme } = Astro.props;
+const { Content } = await render(programme);
+---
+<BaseLayout
+  title={programme.data.title}
+  description={programme.data.summary}
+  path={`/programmes/${programme.id}`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Programme</p>
+      <h1>{programme.data.title}</h1>
+      <p class="lede">{programme.data.summary}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose">
+      <Content />
+      <p><a class="text-link" href="/programmes">All programmes</a></p>
+    </div>
+  </section>
+</BaseLayout>

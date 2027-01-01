@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Placeholder from "../components/Placeholder.astro";
+import { placeholders, site } from "../data/site";
+---
+<BaseLayout
+  title="Get Involved"
+  description="Volunteer, partner, invest, or support MOYABA Nkrumah Neighborhood Stewardship Hub."
+  path="/get-involved"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Get involved</p>
+      <h1>Walk The Talk with us</h1>
+      <p class="lede">Volunteer, partner, donate, or talk with the founder about investing. Confirmed process details that are still missing stay marked TODO.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      <article class="involve-card">
+        <h2>Volunteer</h2>
+        <Placeholder>{placeholders.volunteer}</Placeholder>
+      </article>
+      <article class="involve-card">
+        <h2>Partner</h2>
+        <Placeholder>{placeholders.partner}</Placeholder>
+      </article>
+      <article class="involve-card">
+        <h2>Donate</h2>
+        <Placeholder>{placeholders.donate}</Placeholder>
+      </article>
+      <article class="invest-card" id="invest">
+        <h2>Invest / Partner with us</h2>
+        <p>The hub is a living ecosystem across education, food, tourism, and energy. To talk about investing or partnering, contact founder {site.founder.name}.</p>
+        <Placeholder>{placeholders.invest}</Placeholder>
+        <p>WhatsApp: <a href={site.contact.whatsapp.href} target="_blank" rel="noopener noreferrer">{site.contact.whatsapp.phone}</a></p>
+        <p>Email: <a href={site.contact.email.href}>{site.contact.email.address}</a></p>
+        <p>LinkedIn: <a href={site.contact.linkedin.href} target="_blank" rel="noopener noreferrer">{site.contact.linkedin.display}</a></p>
+        <div class="button-row">
+          <a class="btn btn-forest" href="/contact">Contact the founder</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

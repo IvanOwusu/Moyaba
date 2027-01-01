@@ -1,0 +1,110 @@
+---
+import { chatFallback, chatGreeting, chatRules } from "../data/chat";
+---
+<div class="chat-widget" data-chat>
+  <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-window" data-chat-toggle>
+    <span class="visually-hidden">Open MOYABA AI Steward</span>
+    <span aria-hidden="true">💬</span>
+  </button>
+  <div
+    class="chat-window"
+    id="chat-window"
+    role="dialog"
+    aria-labelledby="chat-title"
+    aria-modal="false"
+    data-chat-window
+  >
+    <div class="chat-header">
+      <span id="chat-title">MOYABA AI Steward</span>
+      <button class="chat-close" type="button" data-chat-close aria-label="Close chat">✖</button>
+    </div>
+    <div class="chat-body" data-chat-body>
+      <div class="chat-message bot-message">{chatGreeting}</div>
+    </div>
+    <form class="chat-form" data-chat-form>
+      <label class="visually-hidden" for="chat-input">Ask the MOYABA AI Steward</label>
+      <input id="chat-input" name="message" type="text" placeholder="Ask about climate, agriculture..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script type="application/json" id="chat-config" set:html={JSON.stringify({ chatGreeting, chatFallback, chatRules })}></script>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script>
+  type ChatConfig = {
+    chatGreeting: string;
+    chatFallback: string;
+    chatRules: { keywords: string[]; reply: string }[];
+  };
+
+  const configNode = document.getElementById("chat-config");
+  const config = JSON.parse(configNode?.textContent || "{}") as ChatConfig;
+  const toggle = document.querySelector("[data-chat-toggle]");
+  const closeBtn = document.querySelector("[data-chat-close]");
+  const windowEl = document.querySelector("[data-chat-window]");
+  const body = document.querySelector("[data-chat-body]");
+  const form = document.querySelector("[data-chat-form]");
+  const input = document.getElementById("chat-input");
+
+  function setOpen(open: boolean) {
+    if (!(toggle instanceof HTMLButtonElement) || !(windowEl instanceof HTMLElement)) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    windowEl.classList.toggle("is-open", open);
+    if (open && input instanceof HTMLInputElement) input.focus();
+  }
+
+  function hasKeyword(text: string, keyword: string) {
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i").test(text);
+  }
+
+  function replyFor(message: string) {
+    const match = config.chatRules.find((rule) =>
+      rule.keywords.some((keyword) => hasKeyword(message, keyword)),
+    );
+    return match?.reply ?? config.chatFallback;
+  }
+
+  function addMessage(text: string, kind: "user" | "bot") {
+    if (!(body instanceof HTMLElement)) return;
+    const item = document.createElement("div");
+    item.className = `chat-message ${kind === "user" ? "user-message" : "bot-message"}`;
+    item.textContent = text;
+    body.appendChild(item);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    setOpen(open);
+  });
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!(input instanceof HTMLInputElement)) return;
+    const message = input.value.trim();
+    if (!message) return;
+    addMessage(message, "user");
+    input.value = "";
+    window.setTimeout(() => addMessage(replyFor(message), "bot"), 400);
+  });
+</script>

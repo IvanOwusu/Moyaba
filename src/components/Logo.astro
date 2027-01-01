@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = "brand-mark" } = Astro.props;
+---
+<img
+  class={className}
+  src="/logo-emblem.png"
+  alt=""
+  width="48"
+  height="48"
+/>

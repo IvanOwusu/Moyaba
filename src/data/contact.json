@@ -1,0 +1,20 @@
+{
+  "note": "Official site contact details for founder Patrick Kweku Enyan. Edit this file to update WhatsApp, email, and LinkedIn across the site.",
+  "whatsapp": {
+    "label": "WhatsApp",
+    "phone": "+233 55 954 6750",
+    "href": "https://wa.me/233559546750",
+    "display": "+233 55 954 6750"
+  },
+  "email": {
+    "label": "Email",
+    "address": "Kweku.Enyan@live.com",
+    "href": "mailto:Kweku.Enyan@live.com",
+    "display": "Kweku.Enyan@live.com"
+  },
+  "linkedin": {
+    "label": "LinkedIn",
+    "href": "https://www.linkedin.com/in/patrick-kweku-enyan-64b21b17",
+    "display": "Patrick Kweku Enyan on LinkedIn"
+  }
+}

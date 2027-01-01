@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import { placeholders } from "../../data/site";
+
+const news = (await getCollection("news", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<BaseLayout
+  title="News"
+  description="Daily Updates: Tech, Agri & Climate from MOYABA Nkrumah Neighborhood Stewardship Hub."
+  path="/news"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">News</p>
+      <h1>Daily Updates: Tech, Agri & Climate</h1>
+      <p class="lede">Updates from the hub on technology, agriculture, and climate.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap news-grid">
+      {news.map((item) => (
+        <article class="news-card">
+          <span class="tag">{item.data.tag}</span>
+          <h2>{item.data.title}</h2>
+          <p>{item.data.excerpt}</p>
+          {item.data.date ? <p class="muted">{item.data.date}</p> : <Placeholder>{placeholders.newsDate}</Placeholder>}
+          <a href={`/news/${item.id}`}>Read update</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

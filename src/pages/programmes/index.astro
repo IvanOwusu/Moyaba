@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const programmes = (await getCollection("programmes")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<BaseLayout
+  title="Programmes"
+  description="MOYABA programmes across Education, Hospitality, Agriculture, Energy, and an Integrated ESG stewardship model."
+  path="/programmes"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Programmes</p>
+      <h1>Five sectors, one living ecosystem</h1>
+      <p class="lede">Education, hospitality, agriculture, energy, and an integrated stewardship model. Earlier digital-learning and livelihood work now sits inside these sectors.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-3">
+      {programmes.map((programme) => (
+        <article class="card">
+          <div class={`card-accent accent-${programme.data.accent}`}></div>
+          <h2>{programme.data.title}</h2>
+          <p>{programme.data.summary}</p>
+          <a class="card-link" href={`/programmes/${programme.id}`}>Open programme</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

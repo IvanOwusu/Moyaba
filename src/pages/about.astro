@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Placeholder from "../components/Placeholder.astro";
+import FounderCard from "../components/FounderCard.astro";
+import { placeholders, site } from "../data/site";
+---
+<BaseLayout
+  title="About"
+  description={`Mission, story, values, and founder of ${site.fullName}.`}
+  path="/about"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>Walk The Talk, in the neighbourhood</h1>
+      <p class="lede">{site.fullName}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Mission</h2>
+      <p>{site.description}</p>
+
+      <h2>Story</h2>
+      <p>MOYABA treats technology, energy, education, livelihoods, food systems and environmental stewardship as interconnected work, not isolated challenges. That integrated view sits behind the hub's living-ecosystem model.</p>
+      <Placeholder>{placeholders.story}</Placeholder>
+
+      <h2>Values</h2>
+      <ul>
+        <li><strong>Walk The Talk.</strong> Practice in the neighbourhood comes first.</li>
+        <li><strong>Human-machine intelligence with ancestral wisdom.</strong> Digital tools sit alongside local knowledge.</li>
+        <li><strong>Community resilience and food security.</strong> Backyard gardens become micro-climate laboratories.</li>
+        <li><strong>Dignity for all.</strong> Green-economy livelihoods include vulnerable and disabled people.</li>
+        <li><strong>Field-first learning.</strong> Vocational mastery grows through real-world tasks.</li>
+        <li><strong>A living ecosystem.</strong> Education, hospitality, agriculture, energy, and integrated stewardship belong together.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="leadership" style="background: var(--paper);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Founder / Leadership</h2>
+        <p class="lede">{site.founder.name} is the Founder of MOYABA.</p>
+      </div>
+      <FounderCard variant="full" />
+    </div>
+  </section>
+</BaseLayout>
