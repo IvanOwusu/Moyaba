@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#10261d"/>
+  <rect y="0" width="1200" height="18" fill="#d4a017"/>
+  <circle cx="980" cy="160" r="180" fill="#1b4332"/>
+  <circle cx="1040" cy="470" r="140" fill="#c45c26" opacity="0.35"/>
+  <text x="80" y="210" fill="#f3dd9a" font-family="Georgia, serif" font-size="28" letter-spacing="4">NEIGHBORHOOD STEWARDSHIP HUB</text>
+  <text x="80" y="310" fill="#fffaf3" font-family="Georgia, serif" font-size="78">Walk The Talk</text>
+  <text x="80" y="390" fill="#f6f0e4" font-family="Georgia, serif" font-size="36">MOYABA Nkrumah</text>
+  <text x="80" y="470" fill="#d4a017" font-family="Georgia, serif" font-size="26">Community resilience · Food security · Green livelihoods</text>
+</svg>

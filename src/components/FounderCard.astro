@@ -1,0 +1,39 @@
+---
+import founder from "../data/founder.json";
+import FounderAvatar from "./FounderAvatar.astro";
+import Placeholder from "./Placeholder.astro";
+
+interface Props {
+  variant?: "teaser" | "full";
+}
+const { variant = "full" } = Astro.props;
+---
+<article class={`founder-card founder-card-${variant}`}>
+  <FounderAvatar size={variant === "teaser" ? "sm" : "lg"} />
+  <div>
+    <p class="eyebrow founder-role">{founder.role}</p>
+    <h3>{founder.name}</h3>
+    {
+      variant === "teaser" ? (
+        <p>{founder.teaser}</p>
+      ) : (
+        <>
+          <ul class="founder-background">
+            {founder.background.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <Placeholder label="Photo">{founder.photoTodo}</Placeholder>
+          <Placeholder label="Biography">{founder.bioTodo}</Placeholder>
+        </>
+      )
+    }
+    {
+      variant === "teaser" && (
+        <a class="card-link" href="/about#leadership">
+          Meet the founder
+        </a>
+      )
+    }
+  </div>
+</article>

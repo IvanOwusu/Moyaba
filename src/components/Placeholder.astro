@@ -1,0 +1,10 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = "TODO" } = Astro.props;
+---
+<p class="placeholder">
+  <strong>{label}</strong>
+  <slot />
+</p>

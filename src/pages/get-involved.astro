@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Placeholder from "../components/Placeholder.astro";
+import { placeholders, site } from "../data/site";
+---
+<BaseLayout
+  title="Get Involved"
+  description="Volunteer, partner, or support MOYABA Nkrumah Neighborhood Stewardship Hub."
+  path="/get-involved"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Get involved</p>
+      <h1>Walk The Talk with us</h1>
+      <p class="lede">These pathways are ready for confirmed details. Until then, each block is a TODO placeholder.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-3">
+      <article class="involve-card">
+        <h2>Volunteer</h2>
+        <Placeholder>{placeholders.volunteer}</Placeholder>
+      </article>
+      <article class="involve-card">
+        <h2>Partner</h2>
+        <Placeholder>{placeholders.partner}</Placeholder>
+      </article>
+      <article class="involve-card">
+        <h2>Donate</h2>
+        <Placeholder>{placeholders.donate}</Placeholder>
+      </article>
+    </div>
+    <div class="wrap" style="margin-top: 1.5rem;">
+      <p>To talk with founder {site.founder.name}, use the <a href="/contact">Contact</a> page: WhatsApp {site.contact.whatsapp.phone}, email {site.contact.email.address}, or LinkedIn.</p>
+    </div>
+  </section>
+</BaseLayout>

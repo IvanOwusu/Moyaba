@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Placeholder from "../components/Placeholder.astro";
+import FounderAvatar from "../components/FounderAvatar.astro";
+import { placeholders, site } from "../data/site";
+
+const { contact, founder } = site;
+---
+<BaseLayout
+  title="Contact"
+  description={`Contact ${site.fullName} through WhatsApp, email, or LinkedIn.`}
+  path="/contact"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Connect With Our Leadership</h1>
+      <p class="lede">Reach founder {founder.name} through the official channels below.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap founder-contact-intro">
+      <FounderAvatar size="sm" />
+      <div>
+        <p class="eyebrow">{founder.role}</p>
+        <h2>{founder.name}</h2>
+      </div>
+    </div>
+    <div class="wrap grid-3">
+      <article class="contact-card">
+        <h2>{contact.whatsapp.label}</h2>
+        <p>{contact.whatsapp.phone}</p>
+        <a class="btn btn-forest" href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+      </article>
+      <article class="contact-card">
+        <h2>{contact.email.label}</h2>
+        <p>{contact.email.address}</p>
+        <a class="btn btn-outline" href={contact.email.href}>Send an email</a>
+      </article>
+      <article class="contact-card">
+        <h2>{contact.linkedin.label}</h2>
+        <p>{contact.linkedin.display}</p>
+        <a class="btn btn-outline" href={contact.linkedin.href} target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
+      </article>
+    </div>
+    <div class="wrap" style="margin-top: 2rem;">
+      <h2>Place</h2>
+      <Placeholder>{placeholders.address}</Placeholder>
+      <Placeholder>{placeholders.hours}</Placeholder>
+      <Placeholder label="TODO">{site.locationPlaceholder}</Placeholder>
+    </div>
+  </section>
+</BaseLayout>

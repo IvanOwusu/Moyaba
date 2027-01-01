@@ -1,0 +1,21 @@
+---
+import founder from "../data/founder.json";
+
+interface Props {
+  size?: "sm" | "lg";
+}
+const { size = "lg" } = Astro.props;
+---
+{
+  founder.photo ? (
+    <img
+      class={`founder-avatar founder-avatar-${size}`}
+      src={founder.photo}
+      alt={`Portrait of ${founder.name}`}
+    />
+  ) : (
+    <div class={`founder-avatar founder-avatar-${size}`} aria-hidden="true">
+      {founder.initials}
+    </div>
+  )
+}

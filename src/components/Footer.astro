@@ -1,0 +1,42 @@
+---
+import { site } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="kente"></div>
+  <div class="wrap footer-grid" style="padding-top: 2rem;">
+    <div>
+      <h2>{site.fullName}</h2>
+      <p>{site.tagline}. {site.description}</p>
+    </div>
+    <div>
+      <h2>Visit</h2>
+      <ul class="footer-nav">
+        {site.nav.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>Connect</h2>
+      <ul class="footer-contact">
+        <li>
+          <a href={site.contact.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            {site.contact.whatsapp.label}: {site.contact.whatsapp.display}
+          </a>
+        </li>
+        <li>
+          <a href={site.contact.email.href}>{site.contact.email.address}</a>
+        </li>
+        <li>
+          <a href={site.contact.linkedin.href} target="_blank" rel="noopener noreferrer">
+            {site.contact.linkedin.label}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-meta">
+    <p>TODO: {site.locationPlaceholder}</p>
+    <p>© {new Date().getFullYear()} {site.fullName}</p>
+  </div>
+</footer>
