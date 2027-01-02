@@ -1,4 +1,5 @@
 ---
+import ContactIcons from "./ContactIcons.astro";
 import { site } from "../data/site";
 ---
 <footer class="site-footer">
@@ -18,21 +19,7 @@ import { site } from "../data/site";
     </div>
     <div>
       <h2>Connect</h2>
-      <ul class="footer-contact">
-        <li>
-          <a href={site.contact.whatsapp.href} target="_blank" rel="noopener noreferrer">
-            {site.contact.whatsapp.label}: {site.contact.whatsapp.display}
-          </a>
-        </li>
-        <li>
-          <a href={site.contact.email.href}>{site.contact.email.address}</a>
-        </li>
-        <li>
-          <a href={site.contact.linkedin.href} target="_blank" rel="noopener noreferrer">
-            {site.contact.linkedin.label}
-          </a>
-        </li>
-      </ul>
+      <ContactIcons size="sm" tone="dark" />
     </div>
   </div>
   <div class="wrap footer-meta">

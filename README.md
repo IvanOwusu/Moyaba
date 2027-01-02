@@ -45,7 +45,7 @@ This renders the 1200×630 Open Graph images from the official emblem and brand 
 
 ### Contact details
 
-`src/data/contact.json` holds the official WhatsApp number, email, and LinkedIn URL used on Contact, the footer, and related pages. Update that one file when the channels change.
+`src/data/contact.json` holds the official WhatsApp number, phone number, email, and LinkedIn URL used on Contact, the footer, founder sections, and the Invest / Partner path. Update that one file when the channels change. The WhatsApp and LinkedIn glyphs come from [Simple Icons](https://simpleicons.org/) (CC0). Phone and email use original glyphs.
 
 ### Founder photo and bio
 

@@ -1,5 +1,6 @@
 ---
 import founder from "../data/founder.json";
+import ContactIcons from "./ContactIcons.astro";
 import FounderAvatar from "./FounderAvatar.astro";
 import Placeholder from "./Placeholder.astro";
 
@@ -30,6 +31,9 @@ const { variant = "full" } = Astro.props;
         </>
       )
     }
+    <div class="founder-contacts">
+      <ContactIcons size="md" />
+    </div>
     {
       variant === "teaser" && (
         <a class="card-link" href="/about#leadership">
