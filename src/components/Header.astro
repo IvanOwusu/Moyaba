@@ -61,27 +61,34 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 </style>
 
 <script>
-  const toggle = document.querySelector("[data-nav-toggle]");
-  const nav = document.querySelector("[data-nav]");
-
-  function setOpen(open: boolean) {
+  function initNav() {
+    const toggle = document.querySelector("[data-nav-toggle]");
+    const nav = document.querySelector("[data-nav]");
     if (!(toggle instanceof HTMLButtonElement) || !(nav instanceof HTMLElement)) return;
-    toggle.setAttribute("aria-expanded", String(open));
-    nav.classList.toggle("is-open", open);
-    const label = toggle.querySelector(".visually-hidden");
-    if (label) label.textContent = open ? "Close menu" : "Open menu";
+    if (toggle.dataset.ready === "true") return;
+    toggle.dataset.ready = "true";
+
+    function setOpen(open: boolean) {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+      const label = toggle.querySelector(".visually-hidden");
+      if (label) label.textContent = open ? "Close menu" : "Open menu";
+    }
+
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      setOpen(open);
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
   }
 
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    setOpen(open);
-  });
-
-  nav?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setOpen(false));
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
+  initNav();
+  document.addEventListener("astro:page-load", initNav);
 </script>

@@ -1,6 +1,6 @@
 # MOYABA Nkrumah Neighborhood Stewardship Hub
 
-Static multi-page website for **MOYABA**, tagline **Walk The Talk**. Built with [Astro](https://astro.build) so the site can be hosted as plain HTML.
+Multi-page website for **MOYABA**, tagline **Walk The Talk**. Built with [Astro](https://astro.build) and deployed on Vercel at [https://moyaba.vercel.app](https://moyaba.vercel.app).
 
 ## Run locally
 
@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-The static output is written to `dist/`. `netlify.toml` is ready for a later Netlify deploy (`npm run build` → `dist`). Do not treat this README as a live deploy.
+Vercel builds the site from `main`. The live headlines come from `/api/news`, a server route that reads public RSS feeds and caches them for about 12 minutes. If that feed fails, the News page keeps the curated MOYABA updates.
 
 ## Edit content
 
@@ -32,6 +32,7 @@ The static output is written to `dist/`. `netlify.toml` is ready for a later Net
 | News list and posts | `src/content/news/*.md` |
 | Chatbot replies | `src/data/chat.ts` |
 | Public site URL (canonical / Open Graph / sitemap) | `astro.config.mjs` (`site`) |
+| Live headline sources | `src/lib/liveNews.ts` |
 
 ### Contact details
 

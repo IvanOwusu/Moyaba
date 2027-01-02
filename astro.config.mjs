@@ -1,11 +1,11 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
 
-// Update `site` when the public domain is known. It is used for canonical URLs,
-// Open Graph tags, and the sitemap.
 export default defineConfig({
-  site: "https://moyaba.example",
+  site: "https://moyaba.vercel.app",
   output: "static",
+  adapter: vercel(),
   integrations: [sitemap()],
   trailingSlash: "never",
   redirects: {

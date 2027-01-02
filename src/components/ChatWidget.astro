@@ -52,6 +52,7 @@ import { chatFallback, chatGreeting, chatRules } from "../data/chat";
     chatRules: { keywords: string[]; reply: string }[];
   };
 
+  function initChat() {
   const configNode = document.getElementById("chat-config");
   const config = JSON.parse(configNode?.textContent || "{}") as ChatConfig;
   const toggle = document.querySelector("[data-chat-toggle]");
@@ -60,11 +61,14 @@ import { chatFallback, chatGreeting, chatRules } from "../data/chat";
   const body = document.querySelector("[data-chat-body]");
   const form = document.querySelector("[data-chat-form]");
   const input = document.getElementById("chat-input");
+  if (!(toggle instanceof HTMLButtonElement) || toggle.dataset.ready === "true") return;
+  toggle.dataset.ready = "true";
 
   function setOpen(open: boolean) {
     if (!(toggle instanceof HTMLButtonElement) || !(windowEl instanceof HTMLElement)) return;
     toggle.setAttribute("aria-expanded", String(open));
     windowEl.classList.toggle("is-open", open);
+    document.body.classList.toggle("chat-open", open);
     if (open && input instanceof HTMLInputElement) input.focus();
   }
 
@@ -107,4 +111,8 @@ import { chatFallback, chatGreeting, chatRules } from "../data/chat";
     input.value = "";
     window.setTimeout(() => addMessage(replyFor(message), "bot"), 400);
   });
+  }
+
+  initChat();
+  document.addEventListener("astro:page-load", initChat);
 </script>
