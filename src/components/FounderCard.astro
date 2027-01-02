@@ -34,7 +34,10 @@ const { variant = "full" } = Astro.props;
     {
       variant === "full" && (
         <div class="founder-contacts">
-          <ContactIcons size="lg" />
+          <p class="founder-dock-title" id="connect-with-patrick">Connect with Patrick</p>
+          <div class="founder-dock">
+            <ContactIcons size="md" />
+          </div>
         </div>
       )
     }
