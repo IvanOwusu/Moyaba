@@ -40,7 +40,8 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: clip;
-  padding-bottom: 5.5rem;
+  padding-bottom: 6.5rem;
+  scroll-padding-bottom: 6.5rem;
   background:
     radial-gradient(circle at top right, rgba(43, 124, 184, 0.12), transparent 28rem),
     var(--cream);
@@ -574,8 +575,7 @@ a:hover {
   color: var(--paper);
 }
 
-.footer-nav,
-.footer-contact {
+.footer-nav {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -583,11 +583,196 @@ a:hover {
   gap: 0.15rem;
 }
 
-.footer-nav a,
-.footer-contact a {
+.footer-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
+}
+
+.contact-apps {
+  display: flex;
+  justify-content: center;
+  padding: 0.4rem 0 1.4rem;
+}
+
+.app-icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem 1rem;
+}
+
+.app-icons li {
+  margin: 0;
+  padding: 0;
+}
+
+.app-icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  padding: 0.2rem;
+  color: inherit;
+  text-decoration: none;
+  scroll-margin-bottom: 6.5rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-icon-tile {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 22%;
+  color: #fff;
+  box-shadow:
+    0 10px 18px rgba(10, 42, 82, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.app-icon-tile svg {
+  width: 54%;
+  height: 54%;
+  max-width: none;
+}
+
+.app-icon-whatsapp .app-icon-tile { background: #25d366; }
+.app-icon-phone .app-icon-tile { background: #2b7cb8; }
+.app-icon-email .app-icon-tile { background: #e0891a; }
+.app-icon-linkedin .app-icon-tile { background: #0a66c2; }
+
+.app-icon-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--forest);
+  text-align: center;
+}
+
+.app-icon-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.35rem);
+  z-index: 3;
+  max-width: min(16rem, 70vw);
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.55rem;
+  background: var(--forest-deep);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(0.25rem);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.app-icons-lg .app-icon {
+  min-width: 6.4rem;
+  gap: 0.55rem;
+}
+
+.app-icons-lg .app-icon-tile {
+  width: clamp(4.6rem, 18vw, 6.4rem);
+  height: clamp(4.6rem, 18vw, 6.4rem);
+}
+
+.app-icons-lg .app-icon-label {
+  font-size: 1rem;
+}
+
+.app-icons-sm {
+  justify-content: flex-start;
+  gap: 0.55rem 0.7rem;
+}
+
+.app-icons-sm .app-icon {
+  min-width: 3.4rem;
+  gap: 0.28rem;
+}
+
+.app-icons-sm .app-icon-tile {
+  width: 2.85rem;
+  height: 2.85rem;
+}
+
+.app-icons-sm .app-icon-label {
+  font-size: 0.72rem;
+}
+
+.app-icons-dark .app-icon-label {
+  color: var(--gold-soft);
+}
+
+.app-icons-dark .app-icon-tip {
+  background: #071c38;
+}
+
+.founder-contacts {
+  margin: 0.9rem 0 0.35rem;
+}
+
+.founder-contacts .app-icons {
+  justify-content: flex-start;
+}
+
+.band .app-icons {
+  margin: 0 0 1.2rem;
+}
+
+.invest-card .app-icons {
+  justify-content: flex-start;
+  margin: 0.9rem 0 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-icon:hover .app-icon-tile,
+  .app-icon:focus-visible .app-icon-tile {
+    transform: translateY(-4px) scale(1.06);
+    filter: brightness(1.06);
+    box-shadow:
+      0 16px 26px rgba(10, 42, 82, 0.22),
+      0 0 0 6px rgba(240, 180, 41, 0.28);
+  }
+
+  .app-icon:hover .app-icon-tip,
+  .app-icon:focus-visible .app-icon-tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.app-icon:focus-visible .app-icon-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.app-icon:active .app-icon-tile {
+  transform: scale(0.94);
+  filter: brightness(0.96);
+}
+
+@media (max-width: 420px) {
+  .app-icons-lg {
+    gap: 0.7rem 0.55rem;
+  }
+
+  .app-icon-tip {
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .footer-meta {
@@ -1110,10 +1295,14 @@ img.founder-avatar {
   .hero::before,
   .hero::after,
   .live-dot,
-  .live-skeleton {
+  .live-skeleton,
+  .app-icon-tile {
     animation: none !important;
     transition: none !important;
     transform: none !important;
-    opacity: 1 !important;
+  }
+
+  .app-icon-tip {
+    transition: none !important;
   }
 }
