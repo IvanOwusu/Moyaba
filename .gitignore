@@ -16,5 +16,8 @@ npm-debug.log*
 # netlify
 .netlify/
 
+# vercel build output
+.vercel/
+
 # macOS / editor
 .DS_Store
