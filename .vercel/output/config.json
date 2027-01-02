@@ -1,0 +1,60 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"src": "^/(.*)/$",
+			"headers": {
+				"Location": "/$1"
+			},
+			"status": 308
+		},
+		{
+			"src": "^/programmes/ai-anticipation$",
+			"headers": {
+				"Location": "/programmes/education"
+			},
+			"status": 301
+		},
+		{
+			"src": "^/programmes/green-economy-livelihoods$",
+			"headers": {
+				"Location": "/programmes/agriculture"
+			},
+			"status": 301
+		},
+		{
+			"src": "^/programmes/mixed-reality-learning$",
+			"headers": {
+				"Location": "/programmes/education"
+			},
+			"status": 301
+		},
+		{
+			"src": "^/_astro(?:/(.*))$",
+			"headers": {
+				"cache-control": "public, max-age=31536000, immutable"
+			},
+			"continue": true
+		},
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/_server-islands/([^/]+?)$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/_image$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/api/news$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/.*$",
+			"dest": "/404.html",
+			"status": 404
+		}
+	]
+}

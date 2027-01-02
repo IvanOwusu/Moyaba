@@ -1,0 +1,132 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+<section class={`live-news ${compact ? "live-news-compact" : ""}`} data-live-news data-compact={compact ? "true" : "false"}>
+  <div class="live-news-head">
+    <div>
+      <p class="eyebrow">Live feed</p>
+      <h2>{compact ? "Live headlines" : "Live headlines: Tech, Agri & Climate"}</h2>
+      <p class="lede">Current public headlines, with Ghana and Africa preferred where the sources provide them.</p>
+    </div>
+    <p class="live-indicator" data-live-status>
+      <span class="live-dot" aria-hidden="true"></span>
+      <span data-live-label>Loading</span>
+    </p>
+  </div>
+
+  <div class="live-tabs" role="tablist" aria-label="Headline categories" data-live-tabs>
+    <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="tech">Tech</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="agri">Agriculture</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="climate">Climate</button>
+  </div>
+
+  <div class="live-list" data-live-list aria-live="polite">
+    <div class="live-skeleton" aria-hidden="true"></div>
+    <div class="live-skeleton" aria-hidden="true"></div>
+    <div class="live-skeleton" aria-hidden="true"></div>
+  </div>
+  <p class="live-fallback muted" data-live-fallback hidden>
+    Live headlines are unavailable right now. The MOYABA updates below are still available.
+  </p>
+</section>
+
+<script>
+  type Headline = {
+    title: string;
+    source: string;
+    url: string;
+    publishedAt: string | null;
+    category: "tech" | "agri" | "climate";
+  };
+
+  function timeAgo(iso: string | null) {
+    if (!iso) return "Time unavailable";
+    const delta = Date.now() - Date.parse(iso);
+    if (Number.isNaN(delta)) return "Time unavailable";
+    const minutes = Math.max(1, Math.round(delta / 60000));
+    if (minutes < 60) return `${minutes} min ago`;
+    const hours = Math.round(minutes / 60);
+    if (hours < 48) return `${hours} hr ago`;
+    return `${Math.round(hours / 24)} days ago`;
+  }
+
+  function initLiveNews(root: HTMLElement) {
+    if (root.dataset.ready === "true") return;
+    root.dataset.ready = "true";
+    const list = root.querySelector("[data-live-list]");
+    const fallback = root.querySelector("[data-live-fallback]");
+    const label = root.querySelector("[data-live-label]");
+    const status = root.querySelector("[data-live-status]");
+    const compact = root.dataset.compact === "true";
+    let items: Headline[] = [];
+    let filter = "all";
+
+    function render() {
+      if (!(list instanceof HTMLElement)) return;
+      const visible = items.filter((item) => filter === "all" || item.category === filter).slice(0, compact ? 4 : 12);
+      list.replaceChildren();
+      if (visible.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "No headlines in this category right now.";
+        list.append(empty);
+        return;
+      }
+      for (const item of visible) {
+        const article = document.createElement("article");
+        article.className = "live-item";
+        const meta = document.createElement("p");
+        meta.className = "live-meta";
+        meta.textContent = `${item.source} · ${timeAgo(item.publishedAt)}`;
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.title;
+        article.append(meta, link);
+        list.append(article);
+      }
+    }
+
+    root.querySelectorAll("[data-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        filter = button.getAttribute("data-filter") || "all";
+        root.querySelectorAll("[data-filter]").forEach((tab) => {
+          tab.setAttribute("aria-selected", String(tab === button));
+        });
+        render();
+      });
+    });
+
+    fetch("/api/news")
+      .then(async (response) => {
+        const payload = await response.json();
+        if (!response.ok || !payload.ok || !Array.isArray(payload.items) || payload.items.length === 0) {
+          throw new Error("Feed unavailable");
+        }
+        items = payload.items;
+        if (label) label.textContent = "Live";
+        status?.classList.add("is-live");
+        render();
+      })
+      .catch(() => {
+        if (label) label.textContent = "Offline";
+        status?.classList.remove("is-live");
+        if (list instanceof HTMLElement) list.replaceChildren();
+        if (fallback instanceof HTMLElement) fallback.hidden = false;
+      });
+  }
+
+  function boot() {
+    document.querySelectorAll("[data-live-news]").forEach((node) => {
+      if (node instanceof HTMLElement) initLiveNews(node);
+    });
+  }
+
+  boot();
+  document.addEventListener("astro:page-load", boot);
+</script>

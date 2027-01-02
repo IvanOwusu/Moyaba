@@ -6,7 +6,9 @@ const { class: className = "brand-mark" } = Astro.props;
 ---
 <img
   class={className}
-  src="/logo-emblem.png"
+  src="/emblem-96.png"
+  srcset="/emblem-48.png 48w, /emblem-96.png 96w, /emblem-144.png 144w"
+  sizes="48px"
   alt=""
   width="48"
   height="48"

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Placeholder from "../../components/Placeholder.astro";
+import LiveNews from "../../components/LiveNews.astro";
 import { placeholders } from "../../data/site";
 
 const news = (await getCollection("news", ({ data }) => !data.draft)).sort(
@@ -10,27 +11,38 @@ const news = (await getCollection("news", ({ data }) => !data.draft)).sort(
 ---
 <BaseLayout
   title="News"
-  description="Daily Updates: Tech, Agri & Climate from MOYABA Nkrumah Neighborhood Stewardship Hub."
+  description="Live headlines and MOYABA updates on technology, agriculture, and climate."
   path="/news"
 >
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">News</p>
       <h1>Daily Updates: Tech, Agri & Climate</h1>
-      <p class="lede">Updates from the hub on technology, agriculture, and climate.</p>
+      <p class="lede">Live public headlines, plus the hub's own MOYABA updates.</p>
     </div>
   </section>
   <section class="section">
-    <div class="wrap news-grid">
-      {news.map((item) => (
-        <article class="news-card">
-          <span class="tag">{item.data.tag}</span>
-          <h2>{item.data.title}</h2>
-          <p>{item.data.excerpt}</p>
-          {item.data.date ? <p class="muted">{item.data.date}</p> : <Placeholder>{placeholders.newsDate}</Placeholder>}
-          <a href={`/news/${item.id}`}>Read update</a>
-        </article>
-      ))}
+    <div class="wrap">
+      <LiveNews />
+    </div>
+  </section>
+  <section class="section" style="background: var(--paper);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>MOYABA updates</h2>
+        <p class="lede">Curated notes from the hub.</p>
+      </div>
+      <div class="news-grid">
+        {news.map((item) => (
+          <article class="news-card">
+            <span class="tag">{item.data.tag}</span>
+            <h2>{item.data.title}</h2>
+            <p>{item.data.excerpt}</p>
+            {item.data.date ? <p class="muted">{item.data.date}</p> : <Placeholder>{placeholders.newsDate}</Placeholder>}
+            <a href={`/news/${item.id}`}>Read update</a>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>
