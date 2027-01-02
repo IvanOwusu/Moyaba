@@ -33,6 +33,15 @@ Vercel builds the site from `main`. The live headlines come from `/api/news`, a 
 | Chatbot replies | `src/data/chat.ts` |
 | Public site URL (canonical / Open Graph / sitemap) | `astro.config.mjs` (`site`) |
 | Live headline sources | `src/lib/liveNews.ts` |
+| Social share cards | `scripts/generate-og.mjs`, `public/og-image.png`, `public/og/` |
+
+### Regenerate share cards
+
+```bash
+npm run og
+```
+
+This renders the 1200×630 Open Graph images from the official emblem and brand fonts. The generated PNGs are committed so Vercel can publish them without rerunning the renderer.
 
 ### Contact details
 
