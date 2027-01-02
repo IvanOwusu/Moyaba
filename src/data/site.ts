@@ -1,4 +1,3 @@
-import contact from "./contact.json";
 import founder from "./founder.json";
 
 export const site = {
@@ -13,7 +12,6 @@ export const site = {
     "This hub is more than a business—it's a living ecosystem. By investing, you're fueling a model that transforms education, food, tourism, and energy into a sustainable community blueprint.",
   locale: "en_GH",
   locationPlaceholder: "Add neighbourhood, city, and region in Ghana",
-  contact,
   founder,
   nav: [
     { href: "/", label: "Home" },
@@ -21,7 +19,7 @@ export const site = {
     { href: "/programmes", label: "Programmes" },
     { href: "/news", label: "News" },
     { href: "/get-involved", label: "Get Involved" },
-    { href: "/contact", label: "Contact" },
+    { href: "/about#founder", label: "Get in touch" },
   ],
 } as const;
 

@@ -36,7 +36,6 @@ function ogImagePath(pagePath: string) {
     "/about": "/og/about.png",
     "/programmes": "/og/programmes.png",
     "/get-involved": "/og/get-involved.png",
-    "/contact": "/og/contact.png",
   };
   return pages[pagePath] || "/og-image.png";
 }
@@ -84,8 +83,6 @@ const ogImageAlt = `${pageTitle} share card for ${site.fullName}`;
         "@type": "Person",
         name: site.founder.name,
       },
-      email: site.contact.email.address,
-      telephone: site.contact.whatsapp.phone,
     })} />
   </head>
   <body>

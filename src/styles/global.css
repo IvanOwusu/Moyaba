@@ -720,8 +720,18 @@ a:hover {
   background: #071c38;
 }
 
+#founder {
+  scroll-margin-top: calc(var(--header-h) + 0.8rem);
+}
+
 .founder-contacts {
   margin: 0.9rem 0 0.35rem;
+}
+
+.footer-touch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 .founder-contacts .app-icons {

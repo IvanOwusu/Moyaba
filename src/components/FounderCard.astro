@@ -31,12 +31,16 @@ const { variant = "full" } = Astro.props;
         </>
       )
     }
-    <div class="founder-contacts">
-      <ContactIcons size="md" />
-    </div>
+    {
+      variant === "full" && (
+        <div class="founder-contacts">
+          <ContactIcons size="lg" />
+        </div>
+      )
+    }
     {
       variant === "teaser" && (
-        <a class="card-link" href="/about#leadership">
+        <a class="card-link" href="/about#founder">
           Meet the founder
         </a>
       )
