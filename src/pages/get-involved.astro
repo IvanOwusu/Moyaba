@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Placeholder from "../components/Placeholder.astro";
-import ContactIcons from "../components/ContactIcons.astro";
 import { placeholders, site } from "../data/site";
 ---
 <BaseLayout
@@ -34,9 +33,8 @@ import { placeholders, site } from "../data/site";
         <h2>Invest / Partner with us</h2>
         <p>The hub is a living ecosystem across education, food, tourism, and energy. To talk about investing or partnering, contact founder {site.founder.name}.</p>
         <Placeholder>{placeholders.invest}</Placeholder>
-        <ContactIcons size="md" />
         <div class="button-row">
-          <a class="btn btn-forest" href="/contact">Contact the founder</a>
+          <a class="btn btn-forest" href="/about#founder">Get in touch</a>
         </div>
       </article>
     </div>

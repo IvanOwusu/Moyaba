@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ContactIcons from "../components/ContactIcons.astro";
 import FounderCard from "../components/FounderCard.astro";
 import LiveNews from "../components/LiveNews.astro";
 import { site } from "../data/site";
@@ -107,10 +106,9 @@ const news = (await getCollection("news", ({ data }) => !data.draft))
         <h2>Invest / Partner with us</h2>
         <p>Talk with founder {site.founder.name} about investing or partnering. No figures or returns are published here.</p>
       </div>
-      <ContactIcons size="md" tone="dark" />
       <div class="button-row">
         <a class="btn btn-primary" href="/get-involved#invest">Invest / Partner with us</a>
-        <a class="btn btn-secondary" href="/contact">Contact</a>
+        <a class="btn btn-secondary" href="/about#founder">Get in touch</a>
       </div>
     </div>
   </section>

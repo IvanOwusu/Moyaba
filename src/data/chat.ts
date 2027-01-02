@@ -2,7 +2,7 @@ export const chatGreeting =
   "Akwaaba! I am your MOYABA digital agent. How can I assist you with sustainable farming, tech insights, or vocational training today?";
 
 export const chatFallback =
-  "I can help with MOYABA's programmes, news, volunteering, investing or partnering, and how to get in touch. Try asking about education, agriculture, energy, or contact. You can also use the Contact page.";
+  "I can help with MOYABA's programmes, news, volunteering, investing or partnering, and how to get in touch. Try asking about education, agriculture, energy, or the founder. Contact details are on the About page, in the founder section.";
 
 export const chatRules: { keywords: string[]; reply: string }[] = [
   {
@@ -47,7 +47,7 @@ export const chatRules: { keywords: string[]; reply: string }[] = [
   {
     keywords: ["invest", "investment", "partner", "partnership"],
     reply:
-      "To invest or partner, use the Invest / Partner path on the Get Involved page, or contact founder Patrick Kweku Enyan. The site does not publish figures or returns.",
+      "To invest or partner, use the Invest / Partner path on the Get Involved page, then Get in touch from the founder section on the About page. The site does not publish figures or returns.",
   },
   {
     keywords: ["volunteer", "donate", "join", "involved", "help"],
@@ -57,12 +57,12 @@ export const chatRules: { keywords: string[]; reply: string }[] = [
   {
     keywords: ["contact", "whatsapp", "email", "linkedin", "reach", "phone"],
     reply:
-      "You can reach founder Patrick Kweku Enyan on WhatsApp at +233 55 954 6750, by email at Kweku.Enyan@live.com, or on LinkedIn. Open the Contact page for the links.",
+      "Contact details for founder Patrick Kweku Enyan are only in the founder section on the About page. Open About and go to the founder section to get in touch.",
   },
   {
     keywords: ["founder", "patrick", "enyan", "leadership", "kweku"],
     reply:
-      "Patrick Kweku Enyan is the Founder of MOYABA. He has more than 25 years across technology, international development and private-sector work. His principle is that the future of innovation must ultimately be measured by what it enables people to become. Read more on the About page.",
+      "Patrick Kweku Enyan is the Founder of MOYABA. He has more than 25 years across technology, international development and private-sector work. His principle is that the future of innovation must ultimately be measured by what it enables people to become. Read more in the founder section on the About page.",
   },
   {
     keywords: ["about", "mission", "who", "moyaba", "nkrumah", "walk the talk", "quote"],
